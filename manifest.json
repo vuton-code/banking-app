@@ -1,0 +1,9 @@
+{
+  "name": "Banking App",
+  "short_name": "Banking",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef2f3",
+  "theme_color": "#166534",
+  "icons": []
+}

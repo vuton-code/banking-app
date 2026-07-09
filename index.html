@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banking App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+
+  <meta name="theme-color" content="#166534" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Banking App" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+  <div class="app">
+    <h1>Banking App</h1>
+    <p class="subtitle">Monopoly Money Tracker</p>
+
+    <section class="card">
+      <h2>Add Player</h2>
+      <div class="row">
+        <input id="playerNameInput" type="text" placeholder="Player name" />
+        <button onclick="addPlayer()">Add</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Players</h2>
+      <div id="playersList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Bank Action</h2>
+      <select id="bankPlayerSelect"></select>
+      <input id="bankAmountInput" type="number" placeholder="Amount" />
+      <div class="row">
+        <button onclick="bankPay()">Bank Pays</button>
+        <button class="orange" onclick="bankCharge()">Bank Charges</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pay Another Player</h2>
+      <select id="fromPlayerSelect"></select>
+      <select id="toPlayerSelect"></select>
+      <input id="transferAmountInput" type="number" placeholder="Amount" />
+      <button onclick="transferMoney()">Transfer Money</button>
+    </section>
+
+    <section class="card danger-zone">
+      <h2>Game Options</h2>
+      <button class="danger" onclick="resetGame()">Reset Game</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
