@@ -244,6 +244,39 @@ h2 {
   background-color: #f4f6f6;
 }
 
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.history-header h2 {
+  margin-bottom: 0;
+}
+
+.toggle-history-btn {
+  background-color: #146b3a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.toggle-history-btn:hover {
+  background-color: #0f552e;
+}
+
+.history-content {
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
 /* Reset button */
 .reset-section {
   text-align: center;
@@ -301,5 +334,14 @@ h2 {
 
   h2 {
     font-size: 26px;
+  }
+
+  .history-header {
+  flex-direction: column;
+  align-items: stretch;
+  }
+  
+  .toggle-history-btn {
+    width: 100%;
   }
 }

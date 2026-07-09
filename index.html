@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monopoly Banking App</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 
 <body>
@@ -84,20 +84,25 @@
 
     <!-- History -->
     <div class="card">
-      <h2>See History</h2>
+      <div class="history-header">
+        <h2>See History</h2>
+        <button id="toggleHistoryBtn" class="toggle-history-btn">Show History</button>
+      </div>
 
-      <table class="history-table">
-        <thead>
-          <tr>
-            <th>Type</th>
-            <th>From</th>
-            <th>To</th>
-            <th>Ending Balance</th>
-          </tr>
-        </thead>
+      <div id="historyContent" class="history-content hidden">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Ending Balance</th>
+            </tr>
+          </thead>
 
-        <tbody id="historyTableBody"></tbody>
-      </table>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Reset Button -->
@@ -106,6 +111,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

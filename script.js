@@ -24,7 +24,22 @@ const dice2Face = document.getElementById("dice2Face");
 // Reset button
 const resetBtn = document.getElementById("resetBtn");
 
+// History toggle elements
+const toggleHistoryBtn = document.getElementById("toggleHistoryBtn");
+const historyContent = document.getElementById("historyContent");
+
 const diceFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+// Toggle history visibility
+function toggleHistory() {
+  historyContent.classList.toggle("hidden");
+
+  if (historyContent.classList.contains("hidden")) {
+    toggleHistoryBtn.textContent = "Show History";
+  } else {
+    toggleHistoryBtn.textContent = "Hide History";
+  }
+}
 
 // Add player
 function addPlayer() {
@@ -104,23 +119,20 @@ function transferMoney() {
     return;
   }
 
-  let fromName = from === "bank" ? "Bank" : players[from].name;
-  let toName = to === "bank" ? "Bank" : players[to].name;
+  const fromName = from === "bank" ? "Bank" : players[from].name;
+  const toName = to === "bank" ? "Bank" : players[to].name;
   let endingBalance = "";
 
-  // Subtract money from sender if sender is a player
   if (from !== "bank") {
     players[from].balance -= amount;
   }
 
-  // Add money to receiver if receiver is a player
   if (to !== "bank") {
     players[to].balance += amount;
   }
 
-  // Show the player's ending balance
-  // If money goes to a player, show receiver's ending balance
-  // If money goes to the bank, show sender player's ending balance
+  // If receiver is a player, show receiver balance.
+  // If receiver is Bank, show sender player's balance.
   if (to !== "bank") {
     endingBalance = "$" + players[to].balance;
   } else if (from !== "bank") {
@@ -205,6 +217,12 @@ function resetGame() {
   playerNameInput.value = "";
   transactionAmount.value = "";
 
+  // Make sure input boxes are still usable
+  playerNameInput.disabled = false;
+  transactionAmount.disabled = false;
+  playerNameInput.readOnly = false;
+  transactionAmount.readOnly = false;
+
   historyTableBody.innerHTML = "";
 
   dice1Value.textContent = "-";
@@ -212,6 +230,10 @@ function resetGame() {
   diceTotal.textContent = "-";
   dice1Face.textContent = "🎲";
   dice2Face.textContent = "🎲";
+
+  // Hide history again after reset
+  historyContent.classList.add("hidden");
+  toggleHistoryBtn.textContent = "Show History";
 
   renderPlayers();
   updatePlayerDropdowns();
@@ -231,3 +253,5 @@ transferBtn.addEventListener("click", transferMoney);
 rollDiceBtn.addEventListener("click", rollDice);
 
 resetBtn.addEventListener("click", resetGame);
+
+toggleHistoryBtn.addEventListener("click", toggleHistory);
