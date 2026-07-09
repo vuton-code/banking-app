@@ -106,15 +106,27 @@ function transferMoney() {
 
   let fromName = from === "bank" ? "Bank" : players[from].name;
   let toName = to === "bank" ? "Bank" : players[to].name;
-  let endingBalance = "Bank";
+  let endingBalance = "";
 
+  // Subtract money from sender if sender is a player
   if (from !== "bank") {
     players[from].balance -= amount;
   }
 
+  // Add money to receiver if receiver is a player
   if (to !== "bank") {
     players[to].balance += amount;
+  }
+
+  // Show the player's ending balance
+  // If money goes to a player, show receiver's ending balance
+  // If money goes to the bank, show sender player's ending balance
+  if (to !== "bank") {
     endingBalance = "$" + players[to].balance;
+  } else if (from !== "bank") {
+    endingBalance = "$" + players[from].balance;
+  } else {
+    endingBalance = "Bank";
   }
 
   addHistory("Bank Action", fromName, toName, endingBalance);
