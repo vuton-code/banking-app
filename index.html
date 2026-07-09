@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Banking App</title>
+
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.json" />
 
@@ -31,21 +33,17 @@
     </section>
 
     <section class="card">
-      <h2>Bank Action</h2>
-      <select id="bankPlayerSelect"></select>
-      <input id="bankAmountInput" type="number" placeholder="Amount" />
-      <div class="row">
-        <button onclick="bankPay()">Bank Pays</button>
-        <button class="orange" onclick="bankCharge()">Bank Charges</button>
-      </div>
-    </section>
+      <h2>Make a Transfer</h2>
 
-    <section class="card">
-      <h2>Pay Another Player</h2>
+      <label>From</label>
       <select id="fromPlayerSelect"></select>
+
+      <label>To</label>
       <select id="toPlayerSelect"></select>
+
       <input id="transferAmountInput" type="number" placeholder="Amount" />
-      <button onclick="transferMoney()">Transfer Money</button>
+
+      <button onclick="makeTransfer()">Make Transfer</button>
     </section>
 
     <section class="card danger-zone">

@@ -33,6 +33,7 @@ function changeMoney(playerId, amount) {
         money: player.money + amount
       };
     }
+
     return player;
   });
 
@@ -40,51 +41,47 @@ function changeMoney(playerId, amount) {
   renderApp();
 }
 
-function bankPay() {
-  const playerId = Number(document.getElementById("bankPlayerSelect").value);
-  const amount = Number(document.getElementById("bankAmountInput").value);
-
-  if (!playerId || amount <= 0) {
-    alert("Choose a player and enter a valid amount.");
-    return;
-  }
-
-  changeMoney(playerId, amount);
-  document.getElementById("bankAmountInput").value = "";
-}
-
-function bankCharge() {
-  const playerId = Number(document.getElementById("bankPlayerSelect").value);
-  const amount = Number(document.getElementById("bankAmountInput").value);
-
-  if (!playerId || amount <= 0) {
-    alert("Choose a player and enter a valid amount.");
-    return;
-  }
-
-  changeMoney(playerId, -amount);
-  document.getElementById("bankAmountInput").value = "";
-}
-
-function transferMoney() {
-  const fromId = Number(document.getElementById("fromPlayerSelect").value);
-  const toId = Number(document.getElementById("toPlayerSelect").value);
+function makeTransfer() {
+  const fromValue = document.getElementById("fromPlayerSelect").value;
+  const toValue = document.getElementById("toPlayerSelect").value;
   const amount = Number(document.getElementById("transferAmountInput").value);
 
-  if (!fromId || !toId || amount <= 0) {
-    alert("Choose players and enter a valid amount.");
+  if (amount <= 0 || isNaN(amount)) {
+    alert("Please enter a valid amount.");
     return;
   }
 
-  if (fromId === toId) {
-    alert("A player cannot pay themselves.");
+  if (fromValue === toValue) {
+    alert("From and To cannot be the same.");
     return;
   }
 
-  changeMoney(fromId, -amount);
-  changeMoney(toId, amount);
+  if (fromValue === "bank" && toValue === "bank") {
+    alert("Bank cannot transfer to itself.");
+    return;
+  }
+
+  players = players.map(player => {
+    let newMoney = player.money;
+
+    if (String(player.id) === fromValue) {
+      newMoney -= amount;
+    }
+
+    if (String(player.id) === toValue) {
+      newMoney += amount;
+    }
+
+    return {
+      ...player,
+      money: newMoney
+    };
+  });
 
   document.getElementById("transferAmountInput").value = "";
+
+  saveGame();
+  renderApp();
 }
 
 function removePlayer(playerId) {
@@ -124,7 +121,7 @@ function renderPlayers() {
       <div class="player-header">
         <div>
           <h3>${player.name}</h3>
-          <div class="money">$${player.money}</div>
+          <div class="money">$${player.money.toLocaleString()}</div>
         </div>
         <button class="remove" onclick="removePlayer(${player.id})">Remove</button>
       </div>
@@ -132,26 +129,25 @@ function renderPlayers() {
       <div class="actions">
         <button onclick="changeMoney(${player.id}, 200)">+$200</button>
         <button onclick="changeMoney(${player.id}, 100)">+$100</button>
-        <button onclick="changeMoney(${player.id}, 50)">+$50</button>
-        <button class="orange" onclick="changeMoney(${player.id}, -50)">-$50</button>
-        <button class="orange" onclick="changeMoney(${player.id}, -100)">-$100</button>
+        <button class="negative" onclick="changeMoney(${player.id}, -100)">-$100</button>
+        <button class="negative" onclick="changeMoney(${player.id}, -200)">-$200</button>
       </div>
     </div>
   `).join("");
 }
 
 function renderSelects() {
-  const bankSelect = document.getElementById("bankPlayerSelect");
   const fromSelect = document.getElementById("fromPlayerSelect");
   const toSelect = document.getElementById("toPlayerSelect");
 
-  const options = players.map(player => `
+  const bankOption = `<option value="bank">Bank</option>`;
+
+  const playerOptions = players.map(player => `
     <option value="${player.id}">${player.name}</option>
   `).join("");
 
-  bankSelect.innerHTML = `<option value="">Choose player</option>` + options;
-  fromSelect.innerHTML = `<option value="">From player</option>` + options;
-  toSelect.innerHTML = `<option value="">To player</option>` + options;
+  fromSelect.innerHTML = bankOption + playerOptions;
+  toSelect.innerHTML = bankOption + playerOptions;
 }
 
 function renderApp() {
@@ -160,6 +156,7 @@ function renderApp() {
 }
 
 renderApp();
+
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("service-worker.js")
     .then(() => {
