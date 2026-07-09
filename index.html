@@ -3,53 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Banking App</title>
-
+  <title>Monopoly Banking App</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="manifest" href="manifest.json" />
-
-  <meta name="theme-color" content="#166534" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Banking App" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 </head>
+
 <body>
   <div class="app">
     <h1>Banking App</h1>
     <p class="subtitle">Monopoly Money Tracker</p>
+    <p class="subtitle">Created by Vu Ton</p>
 
-    <section class="card">
-      <h2>Add Player</h2>
-      <div class="row">
-        <input id="playerNameInput" type="text" placeholder="Player name" />
-        <button onclick="addPlayer()">Add</button>
+    <!-- Add Player and Roll Dice Section -->
+    <div class="top-section">
+      <!-- Add Player Box -->
+      <div class="card add-player-card">
+        <h2>Add Player</h2>
+
+        <div class="add-player-row">
+          <input
+            type="text"
+            id="playerNameInput"
+            placeholder="Player name"
+          />
+          <button id="addPlayerBtn">Add</button>
+        </div>
       </div>
-    </section>
 
-    <section class="card">
+      <!-- Roll Dice Box -->
+      <div class="card dice-card">
+        <h2>Roll Dice</h2>
+
+        <div class="dice-display">
+          <div class="die-box">
+            <div class="die-face" id="dice1Face">🎲</div>
+            <p>Dice 1: <span id="dice1Value">-</span></p>
+          </div>
+
+          <div class="die-box">
+            <div class="die-face" id="dice2Face">🎲</div>
+            <p>Dice 2: <span id="dice2Value">-</span></p>
+          </div>
+        </div>
+
+        <button id="rollDiceBtn" class="roll-btn">Roll Two Dice</button>
+
+        <p class="dice-total">
+          Total: <span id="diceTotal">-</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Bank Action -->
+    <div class="card">
+      <h2>Bank Action</h2>
+
+      <div class="transaction-row">
+        <select id="fromPlayer">
+          <option value="bank">Bank</option>
+        </select>
+
+        <select id="toPlayer">
+          <option value="bank">Bank</option>
+        </select>
+
+        <input
+          type="number"
+          id="transactionAmount"
+          placeholder="Amount"
+        />
+
+        <button id="transferBtn">Transfer</button>
+      </div>
+    </div>
+
+    <!-- Players -->
+    <div class="card">
       <h2>Players</h2>
-      <div id="playersList"></div>
-    </section>
+      <div id="playersContainer" class="players-container"></div>
+    </div>
 
-    <section class="card">
-      <h2>Make a Transfer</h2>
+    <!-- History -->
+    <div class="card">
+      <h2>See History</h2>
 
-      <label>From</label>
-      <select id="fromPlayerSelect"></select>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Ending Balance</th>
+          </tr>
+        </thead>
 
-      <label>To</label>
-      <select id="toPlayerSelect"></select>
+        <tbody id="historyTableBody"></tbody>
+      </table>
+    </div>
 
-      <input id="transferAmountInput" type="number" placeholder="Amount" />
-
-      <button onclick="makeTransfer()">Make Transfer</button>
-    </section>
-
-    <section class="card danger-zone">
-      <h2>Game Options</h2>
-      <button class="danger" onclick="resetGame()">Reset Game</button>
-    </section>
+    <!-- Reset Button -->
+    <div class="reset-section">
+      <button id="resetBtn" class="reset-btn">Reset Game</button>
+    </div>
   </div>
 
   <script src="script.js"></script>

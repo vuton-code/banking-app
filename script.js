@@ -1,101 +1,186 @@
-let players = JSON.parse(localStorage.getItem("bankingAppPlayers")) || [];
+let players = [];
 
-function saveGame() {
-  localStorage.setItem("bankingAppPlayers", JSON.stringify(players));
-}
+const startingBalance = 1500;
 
+const playerNameInput = document.getElementById("playerNameInput");
+const addPlayerBtn = document.getElementById("addPlayerBtn");
+const playersContainer = document.getElementById("playersContainer");
+
+const fromPlayer = document.getElementById("fromPlayer");
+const toPlayer = document.getElementById("toPlayer");
+const transactionAmount = document.getElementById("transactionAmount");
+const transferBtn = document.getElementById("transferBtn");
+
+const historyTableBody = document.getElementById("historyTableBody");
+
+// Dice elements
+const rollDiceBtn = document.getElementById("rollDiceBtn");
+const dice1Value = document.getElementById("dice1Value");
+const dice2Value = document.getElementById("dice2Value");
+const diceTotal = document.getElementById("diceTotal");
+const dice1Face = document.getElementById("dice1Face");
+const dice2Face = document.getElementById("dice2Face");
+
+// Reset button
+const resetBtn = document.getElementById("resetBtn");
+
+const diceFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+// Add player
 function addPlayer() {
-  const input = document.getElementById("playerNameInput");
-  const name = input.value.trim();
+  const name = playerNameInput.value.trim();
 
   if (name === "") {
     alert("Please enter a player name.");
     return;
   }
 
-  const newPlayer = {
-    id: Date.now(),
+  players.push({
     name: name,
-    money: 1500
-  };
-
-  players.push(newPlayer);
-  input.value = "";
-  saveGame();
-  renderApp();
-}
-
-function changeMoney(playerId, amount) {
-  players = players.map(player => {
-    if (player.id === playerId) {
-      return {
-        ...player,
-        money: player.money + amount
-      };
-    }
-
-    return player;
+    balance: startingBalance,
   });
 
-  saveGame();
-  renderApp();
+  playerNameInput.value = "";
+
+  renderPlayers();
+  updatePlayerDropdowns();
 }
 
-function makeTransfer() {
-  const fromValue = document.getElementById("fromPlayerSelect").value;
-  const toValue = document.getElementById("toPlayerSelect").value;
-  const amount = Number(document.getElementById("transferAmountInput").value);
+// Show all players
+function renderPlayers() {
+  playersContainer.innerHTML = "";
+
+  players.forEach((player, index) => {
+    const playerCard = document.createElement("div");
+    playerCard.classList.add("player-card");
+
+    playerCard.innerHTML = `
+      <h3>${player.name}</h3>
+      <p>$${player.balance}</p>
+
+      <div class="player-actions">
+        <button class="quick-btn positive" onclick="quickTransaction(${index}, 200)">+$200</button>
+        <button class="quick-btn positive" onclick="quickTransaction(${index}, 100)">+$100</button>
+        <button class="quick-btn negative" onclick="quickTransaction(${index}, -100)">-$100</button>
+        <button class="quick-btn negative" onclick="quickTransaction(${index}, -200)">-$200</button>
+      </div>
+    `;
+
+    playersContainer.appendChild(playerCard);
+  });
+}
+
+// Update dropdown list for bank action
+function updatePlayerDropdowns() {
+  fromPlayer.innerHTML = `<option value="bank">Bank</option>`;
+  toPlayer.innerHTML = `<option value="bank">Bank</option>`;
+
+  players.forEach((player, index) => {
+    const fromOption = document.createElement("option");
+    fromOption.value = index;
+    fromOption.textContent = player.name;
+    fromPlayer.appendChild(fromOption);
+
+    const toOption = document.createElement("option");
+    toOption.value = index;
+    toOption.textContent = player.name;
+    toPlayer.appendChild(toOption);
+  });
+}
+
+// Transfer money
+function transferMoney() {
+  const from = fromPlayer.value;
+  const to = toPlayer.value;
+  const amount = Number(transactionAmount.value);
 
   if (amount <= 0 || isNaN(amount)) {
     alert("Please enter a valid amount.");
     return;
   }
 
-  if (fromValue === toValue) {
-    alert("From and To cannot be the same.");
+  if (from === to) {
+    alert("Please choose different From and To options.");
     return;
   }
 
-  if (fromValue === "bank" && toValue === "bank") {
-    alert("Bank cannot transfer to itself.");
-    return;
+  let fromName = from === "bank" ? "Bank" : players[from].name;
+  let toName = to === "bank" ? "Bank" : players[to].name;
+  let endingBalance = "Bank";
+
+  if (from !== "bank") {
+    players[from].balance -= amount;
   }
 
-  players = players.map(player => {
-    let newMoney = player.money;
+  if (to !== "bank") {
+    players[to].balance += amount;
+    endingBalance = "$" + players[to].balance;
+  }
 
-    if (String(player.id) === fromValue) {
-      newMoney -= amount;
-    }
+  addHistory("Bank Action", fromName, toName, endingBalance);
 
-    if (String(player.id) === toValue) {
-      newMoney += amount;
-    }
+  transactionAmount.value = "";
 
-    return {
-      ...player,
-      money: newMoney
-    };
-  });
-
-  document.getElementById("transferAmountInput").value = "";
-
-  saveGame();
-  renderApp();
+  renderPlayers();
+  updatePlayerDropdowns();
 }
 
-function removePlayer(playerId) {
-  const confirmRemove = confirm("Remove this player?");
+// Quick transaction buttons on player card
+function quickTransaction(playerIndex, amount) {
+  players[playerIndex].balance += amount;
 
-  if (!confirmRemove) {
-    return;
+  const player = players[playerIndex];
+
+  let fromName;
+  let toName;
+
+  if (amount > 0) {
+    fromName = "Bank";
+    toName = player.name;
+  } else {
+    fromName = player.name;
+    toName = "Bank";
   }
 
-  players = players.filter(player => player.id !== playerId);
-  saveGame();
-  renderApp();
+  addHistory(
+    "Quick Transaction",
+    fromName,
+    toName,
+    "$" + player.balance
+  );
+
+  renderPlayers();
+  updatePlayerDropdowns();
 }
 
+// Add history row
+function addHistory(type, from, to, endingBalance) {
+  const row = document.createElement("tr");
+
+  row.innerHTML = `
+    <td>${type}</td>
+    <td>${from}</td>
+    <td>${to}</td>
+    <td>${endingBalance}</td>
+  `;
+
+  historyTableBody.appendChild(row);
+}
+
+// Roll two dice
+function rollDice() {
+  const dice1 = Math.floor(Math.random() * 6) + 1;
+  const dice2 = Math.floor(Math.random() * 6) + 1;
+
+  dice1Value.textContent = dice1;
+  dice2Value.textContent = dice2;
+  diceTotal.textContent = dice1 + dice2;
+
+  dice1Face.textContent = diceFaces[dice1 - 1];
+  dice2Face.textContent = diceFaces[dice2 - 1];
+}
+
+// Reset game
 function resetGame() {
   const confirmReset = confirm("Are you sure you want to reset the game?");
 
@@ -104,65 +189,33 @@ function resetGame() {
   }
 
   players = [];
-  saveGame();
-  renderApp();
-}
 
-function renderPlayers() {
-  const playersList = document.getElementById("playersList");
+  playerNameInput.value = "";
+  transactionAmount.value = "";
 
-  if (players.length === 0) {
-    playersList.innerHTML = "<p>No players yet. Add a player to start.</p>";
-    return;
-  }
+  historyTableBody.innerHTML = "";
 
-  playersList.innerHTML = players.map(player => `
-    <div class="player">
-      <div class="player-header">
-        <div>
-          <h3>${player.name}</h3>
-          <div class="money">$${player.money.toLocaleString()}</div>
-        </div>
-        <button class="remove" onclick="removePlayer(${player.id})">Remove</button>
-      </div>
+  dice1Value.textContent = "-";
+  dice2Value.textContent = "-";
+  diceTotal.textContent = "-";
+  dice1Face.textContent = "🎲";
+  dice2Face.textContent = "🎲";
 
-      <div class="actions">
-        <button onclick="changeMoney(${player.id}, 200)">+$200</button>
-        <button onclick="changeMoney(${player.id}, 100)">+$100</button>
-        <button class="negative" onclick="changeMoney(${player.id}, -100)">-$100</button>
-        <button class="negative" onclick="changeMoney(${player.id}, -200)">-$200</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-function renderSelects() {
-  const fromSelect = document.getElementById("fromPlayerSelect");
-  const toSelect = document.getElementById("toPlayerSelect");
-
-  const bankOption = `<option value="bank">Bank</option>`;
-
-  const playerOptions = players.map(player => `
-    <option value="${player.id}">${player.name}</option>
-  `).join("");
-
-  fromSelect.innerHTML = bankOption + playerOptions;
-  toSelect.innerHTML = bankOption + playerOptions;
-}
-
-function renderApp() {
   renderPlayers();
-  renderSelects();
+  updatePlayerDropdowns();
 }
 
-renderApp();
+// Event listeners
+addPlayerBtn.addEventListener("click", addPlayer);
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("service-worker.js")
-    .then(() => {
-      console.log("Service Worker registered");
-    })
-    .catch(error => {
-      console.log("Service Worker registration failed:", error);
-    });
-}
+playerNameInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    addPlayer();
+  }
+});
+
+transferBtn.addEventListener("click", transferMoney);
+
+rollDiceBtn.addEventListener("click", rollDice);
+
+resetBtn.addEventListener("click", resetGame);

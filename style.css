@@ -5,115 +5,301 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #eef2f3;
-  color: #222;
+  background-color: #eef3f3;
+  color: #111;
 }
 
 .app {
-  max-width: 600px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 15px 20px 40px;
 }
 
 h1 {
   text-align: center;
-  margin-bottom: 4px;
-  color: #166534;
+  color: #0f6b3a;
+  font-size: 42px;
+  margin: 0;
+  padding-top: 0;
 }
 
 .subtitle {
   text-align: center;
-  margin-top: 0;
-  color: #555;
+  font-size: 20px;
+  color: #444;
+  margin: 4px 0;
 }
 
+h2 {
+  font-size: 30px;
+  margin: 0 0 25px;
+}
+
+/* White card boxes */
 .card {
-  background: white;
-  padding: 16px;
-  margin-bottom: 16px;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 25px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
-.row {
+/* Add Player and Roll Dice side by side */
+.top-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.top-section .card {
+  margin-top: 0;
+}
+
+/* Add Player */
+.add-player-row {
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 30px;
 }
 
-label {
-  display: block;
-  margin-top: 12px;
+.add-player-row input {
+  flex: 1;
+  padding: 14px;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+}
+
+.add-player-row button {
+  background-color: #146b3a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.add-player-row button:hover {
+  background-color: #0f552e;
+}
+
+/* Roll Dice */
+.dice-card {
+  text-align: center;
+}
+
+.dice-display {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 20px 0;
+}
+
+.die-box {
+  background-color: #f4f6f6;
+  border-radius: 14px;
+  padding: 15px;
+  width: 120px;
+}
+
+.die-face {
+  font-size: 45px;
+  margin-bottom: 8px;
+}
+
+.die-box p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.roll-btn {
+  background-color: #146b3a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.roll-btn:hover {
+  background-color: #0f552e;
+}
+
+.dice-total {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* Bank Action */
+.transaction-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 10px;
+}
+
+.transaction-row select,
+.transaction-row input {
+  padding: 14px;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+}
+
+.transaction-row button {
+  background-color: #146b3a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.transaction-row button:hover {
+  background-color: #0f552e;
+}
+
+/* Players */
+.players-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 15px;
+}
+
+.player-card {
+  background-color: #f4f6f6;
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+}
+
+.player-card h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+}
+
+.player-card p {
+  margin: 0 0 15px;
+  font-size: 22px;
   font-weight: bold;
 }
 
-input,
-select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 8px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
+/* Quick player buttons */
+.player-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-button {
-  padding: 12px 14px;
-  font-size: 15px;
+.quick-btn {
   border: none;
-  border-radius: 10px;
-  background: #166534;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 18px;
   color: white;
   cursor: pointer;
 }
 
-button:hover {
-  opacity: 0.9;
+.quick-btn.positive {
+  background-color: #1f6feb;
 }
 
-.player {
+.quick-btn.positive:hover {
+  background-color: #1557bd;
+}
+
+.quick-btn.negative {
+  background-color: #d93025;
+}
+
+.quick-btn.negative:hover {
+  background-color: #a62018;
+}
+
+/* History */
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.history-table th,
+.history-table td {
   border: 1px solid #ddd;
-  border-radius: 12px;
   padding: 12px;
-  margin-bottom: 12px;
-  background: #fafafa;
+  text-align: center;
+  font-size: 16px;
 }
 
-.player-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.history-table th {
+  background-color: #146b3a;
+  color: white;
 }
 
-.money {
-  font-size: 26px;
-  font-weight: bold;
-  color: #166534;
+.history-table tr:nth-child(even) {
+  background-color: #f4f6f6;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+/* Reset button */
+.reset-section {
+  text-align: center;
+  margin-top: 25px;
 }
 
-.actions button {
-  background: #2563eb;
+.reset-btn {
+  background-color: #d93025;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 16px 35px;
+  font-size: 20px;
+  cursor: pointer;
 }
 
-.actions button.negative {
-  background: #dc2626;
+.reset-btn:hover {
+  background-color: #a62018;
 }
 
-.remove {
-  background: #dc2626;
-}
+/* Mobile view */
+@media (max-width: 700px) {
+  .top-section {
+    grid-template-columns: 1fr;
+  }
 
-.danger {
-  background: #dc2626;
-}
+  .add-player-row {
+    flex-direction: column;
+  }
 
-.danger-zone {
-  border: 1px solid #f3b3b3;
+  .add-player-row button {
+    width: 100%;
+  }
+
+  .dice-display {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .transaction-row {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-row button {
+    width: 100%;
+  }
+
+  .player-actions {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
 }
