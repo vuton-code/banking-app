@@ -141,7 +141,7 @@ function transferMoney() {
     endingBalance = "Bank";
   }
 
-  addHistory("Bank Action", fromName, toName, endingBalance);
+  addHistory("Bank Action", fromName, toName, amount, endingBalance);
 
   transactionAmount.value = "";
 
@@ -170,6 +170,7 @@ function quickTransaction(playerIndex, amount) {
     "Quick Transaction",
     fromName,
     toName,
+    Math.abs(amount),
     "$" + player.balance
   );
 
@@ -178,17 +179,20 @@ function quickTransaction(playerIndex, amount) {
 }
 
 // Add history row
-function addHistory(type, from, to, endingBalance) {
+function addHistory(type, from, to, amount, endingBalance) {
   const row = document.createElement("tr");
+  const timeStamp = new Date().toLocaleString();
 
   row.innerHTML = `
+    <td>${timeStamp}</td>
     <td>${type}</td>
     <td>${from}</td>
     <td>${to}</td>
+    <td>${amount}</td>
     <td>${endingBalance}</td>
   `;
 
-  historyTableBody.appendChild(row);
+  historyTableBody.prepend(row);
 }
 
 // Roll two dice
@@ -249,6 +253,12 @@ playerNameInput.addEventListener("keydown", function (event) {
 });
 
 transferBtn.addEventListener("click", transferMoney);
+
+transactionAmount.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    transferMoney();
+  }
+});
 
 rollDiceBtn.addEventListener("click", rollDice);
 
