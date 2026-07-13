@@ -223,6 +223,7 @@ h2 {
 /* History */
 .history-table {
   width: 100%;
+  min-width: 750px;
   border-collapse: collapse;
   margin-top: 10px;
 }
@@ -271,6 +272,7 @@ h2 {
 
 .history-content {
   margin-top: 20px;
+  overflow-x: auto;
 }
 
 .hidden {
